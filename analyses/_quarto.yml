@@ -1,0 +1,21 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Project Title (rename me)"
+  author: "Causality in Cognition Lab"
+  date: today
+  chapters:
+    - index.qmd
+    - _example_study/_example_study.qmd
+
+bibliography: ../papers/references.bib
+
+format:
+  html:
+    theme: cosmo
+    code-fold: true
+    toc: true
+  pdf:
+    documentclass: scrreprt

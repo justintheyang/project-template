@@ -1,0 +1,15 @@
+# Study-specific configuration for _example_study.
+# Read via `from lib.paths import study_config; cfg = study_config("_example_study")`
+# (returns a dict; values accessed as cfg["osf_component_id"], etc.)
+#
+# Snakemake can also consume this directly: `configfile: "studies/_example_study/study.toml"`.
+
+osf_component_id = "FILL_ME_IN"   # OSF node ID of the study's DataPipe component
+datapipe_id      = "FILL_ME_IN"   # jsPsych DataPipe experiment ID (used by experiment/ to push)
+iteration        = "v1"           # value stamped inside each trial; used as a post-load filter
+completion_code  = "FILL_ME_IN"   # Prolific completion code
+target_n         = 50             # sample size target (used in the pull.py assertion)
+
+[condition_labels]
+cond_a = "Condition A"
+cond_b = "Condition B"

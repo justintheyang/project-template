@@ -1,0 +1,39 @@
+# Introduction {.unnumbered}
+
+> Welcome to the project. Replace this prose with a one-paragraph project overview
+> when you start using the template.
+
+## Studies
+
+| Slug | Status | Description |
+|------|--------|-------------|
+| `_example_study` | placeholder | Example study used to demonstrate the template structure. |
+
+## How to read this book
+
+This book is the canonical synthesis of analyses for the project. Each chapter
+corresponds to one scientific unit (typically a study). Within a chapter,
+sections separate **confirmatory** analyses (mirroring the preregistration)
+from **exploratory** analyses (post-data).
+
+## How to render
+
+```bash
+make book              # live preview at http://localhost:4444
+make render            # one-shot render to analyses/_book/
+make interactive       # preview + dashboards together
+```
+
+## Where things live
+
+| Concern                       | Location                                 |
+|-------------------------------|------------------------------------------|
+| Study artifacts (data, stim)  | `studies/<slug>/`                        |
+| Per-study analysis chapter    | `analyses/<slug>/<slug>.qmd`             |
+| Heavy fit scripts             | `analyses/<slug>/fit_*.py`               |
+| Cognitive model definitions   | `shared/models/`                         |
+| Library utilities             | `shared/lib/`                            |
+| Plot theme + palette          | `shared/style.toml` (via `lib.theme`)    |
+| Pipeline orchestration        | `Snakefile`                              |
+
+See `CLAUDE.md` for the full convention list.

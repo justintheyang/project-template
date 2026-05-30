@@ -1,0 +1,41 @@
+[project]
+name = "project_template"
+version = "0.1.0"
+description = "CICL research project template — rename me when starting a new project"
+requires-python = ">=3.12"
+authors = [{ name = "Causality in Cognition Lab" }]
+license = { text = "MIT" }
+readme = "README.md"
+dependencies = [
+    "pandas>=2.2",
+    "numpy>=2.0",
+    "matplotlib>=3.9",
+    "seaborn>=0.13",
+    "fire>=0.7",
+    "osfclient>=0.0.5",
+    "pyarrow>=18.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "ruff>=0.13",
+    "ipykernel",
+    "jupyter",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["shared/lib", "shared/models"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["analyses/_book", "analyses/_freeze", ".venv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"

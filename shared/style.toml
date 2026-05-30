@@ -1,0 +1,19 @@
+# Cross-language style values for the project.
+# Read by shared/lib/theme.py (Python). When R is added, an R counterpart
+# would read this same file.
+
+[colors]
+primary   = "#1f77b4"
+secondary = "#ff7f0e"
+tertiary  = "#2ca02c"
+accent    = "#d62728"
+neutral   = "#7f7f7f"
+
+[fonts]
+family    = "Helvetica"
+size_body  = 11
+size_title = 14
+
+[figure]
+dpi          = 300
+width_inches = 4.5

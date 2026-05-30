@@ -1,0 +1,109 @@
+# Example study {#sec-example-study}
+
+> Placeholder chapter demonstrating the template structure. Replace prose and chunks with your real analysis when you start a study.
+
+## Background and design
+
+(One paragraph on the research question, the experimental design, and the key predictions.)
+
+## Setup
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+
+library(tidyverse)
+library(brms)
+library(here)
+
+source(here("shared/lib/theme.R"))
+
+trials <- read_csv(here("studies/_example_study/data/trial.csv"), show_col_types = FALSE)
+glimpse(trials)
+```
+
+## Confirmatory analyses {#sec-conf}
+
+> This section should mirror the preregistration at
+> `studies/_example_study/_example_study_preregistration.md`. Anything that wasn't preregistered goes in **Exploratory analyses** below.
+
+```{r}
+#| label: fit-main-effect
+#| message: false
+#| results: hide
+
+# brms's `file=` argument auto-caches the fit. First render fits; subsequent
+# renders load from disk. If the data or formula changes, `file_refit =
+# "on_change"` triggers a re-fit.
+fit_main <- brm(
+  rt ~ condition + (1 | subject_id),
+  data        = trials,
+  cores       = 4,
+  chains      = 4,
+  file        = here("analyses/_example_study/_cache/brms_main_effect"),
+  file_refit  = "on_change"
+)
+```
+
+```{r}
+#| label: tbl-main-effect
+#| message: false
+
+summary(fit_main)
+```
+
+```{r}
+#| label: fig-condition-effect
+#| fig-cap: "Posterior of the condition effect on RT (ms)."
+
+# Pattern for polish-bound panels: assign to a variable, ggsave the vector
+# source to `figures/<fig_slug>/source/`, then print so the chunk also
+# renders inline in the book. The .afdesign composer file links to the
+# saved PDF — see figures/README.md.
+p <- mcmc_plot(fit_main, variable = "b_conditioncond_b") +
+  apply_theme()
+
+ggsave(
+  here("figures/fig01_condition_effect/source/posterior_panel.pdf"),
+  p, width = 4, height = 3, device = cairo_pdf
+)
+
+p
+```
+
+## Exploratory analyses {#sec-explor}
+
+(Anything post-data that wasn't preregistered. Clearly labeled as exploratory.)
+
+```{r}
+#| label: fig-rt-by-condition
+#| fig-cap: "Median RT by condition (exploratory)."
+
+trials |>
+  group_by(condition) |>
+  summarise(median_rt = median(rt, na.rm = TRUE)) |>
+  ggplot(aes(condition, median_rt, fill = condition)) +
+    geom_col() +
+    scale_fill_manual(values = unlist(palette)) +
+    labs(x = "Condition", y = "Median RT (ms)") +
+    apply_theme()
+```
+
+## Modeling {#sec-modeling}
+
+For generative-model predictions (RL agents, Bayesian observers, etc.) computed offline and committed to `studies/<slug>/fits/`, load the parquet and use it as a covariate / comparison reference:
+
+```{r}
+#| label: load-generative-fits
+#| message: false
+#| eval: false
+
+# Uncomment when there's a real generative-model fit to consume:
+# predictions <- arrow::read_parquet(here("studies/_example_study/fits/rl_agent.parquet"))
+# trials_with_preds <- trials |> left_join(predictions, by = c("subject_id", "trial_index"))
+```
+
+## Summary
+
+(One paragraph summarising what this study contributes to the project.)
